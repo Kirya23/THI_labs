@@ -1,0 +1,3 @@
+C:/Projects/THI_lab2/build/CMakeFiles/THI_lab2.dir
+C:/Projects/THI_lab2/build/CMakeFiles/edit_cache.dir
+C:/Projects/THI_lab2/build/CMakeFiles/rebuild_cache.dir

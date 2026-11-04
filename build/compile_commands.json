@@ -1,0 +1,14 @@
+[
+{
+  "directory": "C:/Projects/THI_lab2/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -g -std=gnu++17 -fopenmp -o CMakeFiles\\THI_lab2.dir\\main.cpp.obj -c C:\\Projects\\THI_lab2\\main.cpp",
+  "file": "C:/Projects/THI_lab2/main.cpp",
+  "output": "C:/Projects/THI_lab2/build/CMakeFiles/THI_lab2.dir/main.cpp.obj"
+},
+{
+  "directory": "C:/Projects/THI_lab2/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -g -std=gnu++17 -fopenmp -o CMakeFiles\\THI_lab2.dir\\image.cpp.obj -c C:\\Projects\\THI_lab2\\image.cpp",
+  "file": "C:/Projects/THI_lab2/image.cpp",
+  "output": "C:/Projects/THI_lab2/build/CMakeFiles/THI_lab2.dir/image.cpp.obj"
+}
+]

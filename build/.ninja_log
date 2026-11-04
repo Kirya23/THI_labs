@@ -1,0 +1,6 @@
+# ninja log v7
+31	386	8153908836063437	CMakeFiles/THI_lab2.dir/main.cpp.obj	6e4e9f4b9c87a0c2
+475	763	8153908840491925	THI_lab2.exe	c92a617c071f23bb
+32	250	8154712393319335	build.ninja	88a1e64b23606481
+32	250	8154712393249555	C:/Projects/THI_lab2/build/cmake_install.cmake	88a1e64b23606481
+36	475	8153908836122786	CMakeFiles/THI_lab2.dir/image.cpp.obj	fcf434256c87243f
