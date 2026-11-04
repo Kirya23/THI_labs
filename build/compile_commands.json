@@ -1,0 +1,14 @@
+[
+{
+  "directory": "C:/Projects/THI_lab3/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\c++.exe -O3 -g -std=gnu++17 -o CMakeFiles\\THI_lab3.dir\\main.cpp.obj -c C:\\Projects\\THI_lab3\\main.cpp",
+  "file": "C:/Projects/THI_lab3/main.cpp",
+  "output": "C:/Projects/THI_lab3/build/CMakeFiles/THI_lab3.dir/main.cpp.obj"
+},
+{
+  "directory": "C:/Projects/THI_lab3/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\c++.exe -O3 -g -std=gnu++17 -o CMakeFiles\\THI_lab3.dir\\md5.cpp.obj -c C:\\Projects\\THI_lab3\\md5.cpp",
+  "file": "C:/Projects/THI_lab3/md5.cpp",
+  "output": "C:/Projects/THI_lab3/build/CMakeFiles/THI_lab3.dir/md5.cpp.obj"
+}
+]
