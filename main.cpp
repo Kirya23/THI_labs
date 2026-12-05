@@ -1,27 +1,65 @@
+#include <algorithm>
+#include <clocale>
 #include <iostream>
-#include <windows.h> 
+#include <random>
 #include <string>
-#include <vector>
 #include <windows.h>
 #include <mpi.h>
 #include "md5.h"
 
-// Алфавит из 62 символов: 10 цифр + 26 строчных + 26 заглавных
-const char ALPHABET[] = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const char ALPHABET[] =
+    "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
 const int ALPHABET_SIZE = 62;
 
-// Перевод целого числа в пароль (62-ричная система счисления)
 std::string index_to_password(unsigned long long index, int length) {
-    std::string res(length, '0');
+    std::string password(length, '0');
     for (int i = length - 1; i >= 0; --i) {
-        res[i] = ALPHABET[index % ALPHABET_SIZE];
+        password[i] = ALPHABET[index % ALPHABET_SIZE];
         index /= ALPHABET_SIZE;
     }
-    return res;
+    return password;
+}
+
+std::string find_password(int length, const std::string& target_hash,
+                          int rank, int num_procs) {
+    unsigned long long total = 1;
+    for (int i = 0; i < length; ++i) {
+        total *= ALPHABET_SIZE;
+    }
+
+    const unsigned long long stride = static_cast<unsigned long long>(num_procs);
+    const unsigned long long round_size = 4096 * stride;
+    char password_buffer[6] = {};
+
+    // Проверяем порциями, чтобы все процессы могли остановиться после находки.
+    for (unsigned long long base = 0; base < total; base += round_size) {
+        const unsigned long long end = (std::min)(base + round_size, total);
+        int local_winner = num_procs;
+
+        for (unsigned long long index = base + rank; index < end; index += stride) {
+            const std::string candidate = index_to_password(index, length);
+            if (md5(candidate) == target_hash) {
+                local_winner = rank;
+                std::copy(candidate.begin(), candidate.end(), password_buffer);
+                break;
+            }
+        }
+
+        // Минимальный номер нашедшего процесса становится известен всем.
+        int winner = num_procs;
+        MPI_Allreduce(&local_winner, &winner, 1, MPI_INT, MPI_MIN,
+                      MPI_COMM_WORLD);
+        if (winner != num_procs) {
+            MPI_Bcast(password_buffer, 6, MPI_CHAR,
+                      winner, MPI_COMM_WORLD);
+            return std::string(password_buffer);
+        }
+    }
+
+    return "";
 }
 
 int main(int argc, char** argv) {
-    // Включаем UTF-8 для корректного вывода русского текста
     SetConsoleOutputCP(CP_UTF8);
     setlocale(LC_ALL, ".UTF8");
 
@@ -32,78 +70,53 @@ int main(int argc, char** argv) {
     MPI_Comm_rank(MPI_COMM_WORLD, &rank);
     MPI_Comm_size(MPI_COMM_WORLD, &num_procs);
 
-    // ========================================================
-    // РУЧНОЙ ВВОД ПАРОЛЯ ПРЯМО В КОДЕ
-    // Можно задать любой пароль до 5 символов из алфавита 0-9, a-z, A-Z
-    std::string secret_password = "3129"; 
-    // ========================================================
+    int password_length = 4; // Длина пароля: от 1 до 5.
+    char target_hash[33] = {};
 
-    int password_length = static_cast<int>(secret_password.length());
-    char target_hash[33] = {0};
-
-    // 1. Процесс 0 считает MD5-хэш от заданного пароля и выводит инфо
+    // Процесс 0 генерирует случайный пароль и предварительно вычисляет MD5.
     if (rank == 0) {
-        std::string computed_hash = md5(secret_password);
-        std::copy(computed_hash.begin(), computed_hash.end(), target_hash);
-        target_hash[32] = '\0';
+        // std::random_device random_source;
+        // std::mt19937 generator(random_source());
+        std::mt19937 generator(12345);
+        std::uniform_int_distribution<int> symbol(0, ALPHABET_SIZE - 1);
 
-        unsigned long long total_variants = 1;
-        for (int i = 0; i < password_length; ++i) total_variants *= ALPHABET_SIZE;
-
-        std::cout << "========================================================\n";
-        std::cout << "ЗАДАНИЕ 1: Распределенный подбор пароля (MPI)\n";
-        std::cout << "Количество процессов MPI: " << num_procs << "\n";
-        std::cout << "Заданный пароль:          " << secret_password << " (" << password_length << " символов)\n";
-        std::cout << "Целевой MD5 хэш:          " << target_hash << "\n";
-        std::cout << "Общее число комбинаций:   " << total_variants << " (62^" << password_length << ")\n";
-        std::cout << "Комбинаций на 1 процесс:  ~" << total_variants / num_procs << "\n";
-        std::cout << "========================================================\n";
-        std::cout << "Запуск перебора...\n" << std::endl;
-    }
-
-    // 2. Рассылаем целевой хэш и длину пароля всем процессам
-    MPI_Bcast(target_hash, 33, MPI_CHAR, 0, MPI_COMM_WORLD);
-    MPI_Bcast(&password_length, 1, MPI_INT, 0, MPI_COMM_WORLD);
-
-    std::string target_hash_str(target_hash);
-
-    // 3. Вычисляем общее число комбинаций: 62^length
-    unsigned long long total_combinations = 1;
-    for (int i = 0; i < password_length; ++i) {
-        total_combinations *= ALPHABET_SIZE;
-    }
-
-    // 4. Делим диапазон [0, total_combinations) поровну между процессами
-    unsigned long long chunk = total_combinations / num_procs;
-    unsigned long long my_start = rank * chunk;
-    unsigned long long my_end = (rank == num_procs - 1) ? total_combinations : my_start + chunk;
-
-    // Синхронизируем все процессы перед стартом таймера
-    MPI_Barrier(MPI_COMM_WORLD);
-    double t_start = MPI_Wtime();
-
-    bool found = false;
-    std::string found_password = "";
-
-    // 5. Перебор своей части диапазона
-    for (unsigned long long idx = my_start; idx < my_end; ++idx) {
-        std::string candidate = index_to_password(idx, password_length);
-        if (md5(candidate) == target_hash_str) {
-            found = true;
-            found_password = candidate;
-            break; // Нашли пароль!
+        std::string password(password_length, '0');
+        for (char& ch : password) {
+            ch = ALPHABET[symbol(generator)];
         }
+
+        const std::string hash = md5(password);
+        std::copy(hash.begin(), hash.end(), target_hash);
+
+        std::cout << "Количество процессов MPI: " << num_procs << '\n'
+                  << "Сгенерированный пароль: " << password << '\n'
+                  << "Длина пароля: " << password_length << '\n'
+                  << "MD5: " << target_hash << std::endl;
     }
 
-    double t_end = MPI_Wtime();
-    double duration = t_end - t_start;
+    MPI_Bcast(&password_length, 1, MPI_INT, 0, MPI_COMM_WORLD);
+    MPI_Bcast(target_hash, 33, MPI_CHAR, 0, MPI_COMM_WORLD);
 
-    // 6. Процесс, нашедший пароль, выводит результат
-    if (found) {
-        std::cout << ">>> [Процесс " << rank << "] УСПЕХ! Пароль подобран: '" 
-                  << found_password << "' за " << duration << " сек. <<<\n";
+    MPI_Barrier(MPI_COMM_WORLD);
+    const double start_time = MPI_Wtime();
+
+    const std::string found_password = find_password(
+        password_length, std::string(target_hash), rank, num_procs);
+
+    const double local_time = MPI_Wtime() - start_time;
+    double search_time = 0.0;
+    MPI_Reduce(&local_time, &search_time, 1, MPI_DOUBLE, MPI_MAX,
+               0, MPI_COMM_WORLD);
+
+    if (rank == 0) {
+        if (!found_password.empty()) {
+            std::cout << "Найден пароль: " << found_password << std::endl;
+        } else {
+            std::cout << "Пароль не найден." << std::endl;
+        }
+        std::cout << "Время поиска: " << search_time << " сек." << std::endl;
     }
 
     MPI_Finalize();
-    return 0;
+    return found_password.empty() ? 1 : 0;
 }

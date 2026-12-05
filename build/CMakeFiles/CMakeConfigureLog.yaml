@@ -9081,3 +9081,255 @@ events:
         
       exitCode: 0
 ...
+
+---
+events:
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/msys64/ucrt64/share/cmake/Modules/FindMPI.cmake:1447 (try_compile)"
+      - "C:/msys64/ucrt64/share/cmake/Modules/FindMPI.cmake:1491 (_MPI_try_staged_settings)"
+      - "C:/msys64/ucrt64/share/cmake/Modules/FindMPI.cmake:1814 (_MPI_check_lang_works)"
+      - "CMakeLists.txt:8 (find_package)"
+    description: "The MPI test test_mpi for C in mode normal"
+    directories:
+      source: "C:/Projects/THI_lab3/build/CMakeFiles/CMakeScratch/TryCompile-3d5vof"
+      binary: "C:/Projects/THI_lab3/build/CMakeFiles/CMakeScratch/TryCompile-3d5vof"
+    cmakeVariables:
+      CMAKE_CXX_STDLIB_MODULES_JSON: ""
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+    buildResult:
+      variable: "MPI_RESULT_C_test_mpi_normal"
+      cached: true
+      stdout: |
+        Change Dir: 'C:/Projects/THI_lab3/build/CMakeFiles/CMakeScratch/TryCompile-3d5vof'
+        
+        Run Build Command(s): C:/msys64/ucrt64/bin/ninja.exe -v cmTC_86403
+        [1/2] C:\\msys64\\ucrt64\\bin\\cc.exe    -o CMakeFiles/cmTC_86403.dir/test_mpi.c.obj -c C:/Projects/THI_lab3/build/CMakeFiles/CMakeScratch/TryCompile-3d5vof/test_mpi.c
+        [2/2] C:\\WINDOWS\\system32\\cmd.exe /C "cd . && C:\\msys64\\ucrt64\\bin\\cc.exe   CMakeFiles/cmTC_86403.dir/test_mpi.c.obj -o cmTC_86403.exe -Wl,--out-implib,libcmTC_86403.dll.a -Wl,--major-image-version,0,--minor-image-version,0  C:/msys64/ucrt64/lib/libmsmpi.dll.a  -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32 && cd ."
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/msys64/ucrt64/share/cmake/Modules/FindMPI.cmake:1447 (try_compile)"
+      - "C:/msys64/ucrt64/share/cmake/Modules/FindMPI.cmake:1491 (_MPI_try_staged_settings)"
+      - "C:/msys64/ucrt64/share/cmake/Modules/FindMPI.cmake:1814 (_MPI_check_lang_works)"
+      - "CMakeLists.txt:8 (find_package)"
+    description: "The MPI test test_mpi for CXX in mode normal"
+    directories:
+      source: "C:/Projects/THI_lab3/build/CMakeFiles/CMakeScratch/TryCompile-l88w95"
+      binary: "C:/Projects/THI_lab3/build/CMakeFiles/CMakeScratch/TryCompile-l88w95"
+    cmakeVariables:
+      CMAKE_CXX_FLAGS: "-O3"
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_CXX_STDLIB_MODULES_JSON: ""
+      CMAKE_EXE_LINKER_FLAGS: ""
+    buildResult:
+      variable: "MPI_RESULT_CXX_test_mpi_normal"
+      cached: true
+      stdout: |
+        Change Dir: 'C:/Projects/THI_lab3/build/CMakeFiles/CMakeScratch/TryCompile-l88w95'
+        
+        Run Build Command(s): C:/msys64/ucrt64/bin/ninja.exe -v cmTC_dedb5
+        [1/2] C:\\msys64\\ucrt64\\bin\\c++.exe   -O3  -std=gnu++17 -o CMakeFiles/cmTC_dedb5.dir/test_mpi.cpp.obj -c C:/Projects/THI_lab3/build/CMakeFiles/CMakeScratch/TryCompile-l88w95/test_mpi.cpp
+        [2/2] C:\\WINDOWS\\system32\\cmd.exe /C "cd . && C:\\msys64\\ucrt64\\bin\\c++.exe -O3  CMakeFiles/cmTC_dedb5.dir/test_mpi.cpp.obj -o cmTC_dedb5.exe -Wl,--out-implib,libcmTC_dedb5.dll.a -Wl,--major-image-version,0,--minor-image-version,0  C:/msys64/ucrt64/lib/libmsmpi.dll.a  -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32 && cd ."
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/msys64/ucrt64/share/cmake/Modules/FindMPI.cmake:1447 (try_compile)"
+      - "C:/msys64/ucrt64/share/cmake/Modules/FindMPI.cmake:1841 (_MPI_try_staged_settings)"
+      - "CMakeLists.txt:8 (find_package)"
+    description: "The MPI test test_mpi for CXX in mode MPICXX"
+    directories:
+      source: "C:/Projects/THI_lab3/build/CMakeFiles/CMakeScratch/TryCompile-jdyct9"
+      binary: "C:/Projects/THI_lab3/build/CMakeFiles/CMakeScratch/TryCompile-jdyct9"
+    cmakeVariables:
+      CMAKE_CXX_FLAGS: "-O3"
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_CXX_STDLIB_MODULES_JSON: ""
+      CMAKE_EXE_LINKER_FLAGS: ""
+    buildResult:
+      variable: "MPI_RESULT_CXX_test_mpi_MPICXX"
+      cached: true
+      stdout: |
+        Change Dir: 'C:/Projects/THI_lab3/build/CMakeFiles/CMakeScratch/TryCompile-jdyct9'
+        
+        Run Build Command(s): C:/msys64/ucrt64/bin/ninja.exe -v cmTC_e3a3a
+        [1/2] C:\\msys64\\ucrt64\\bin\\c++.exe   -O3  -std=gnu++17 -o CMakeFiles/cmTC_e3a3a.dir/test_mpi.cpp.obj -c C:/Projects/THI_lab3/build/CMakeFiles/CMakeScratch/TryCompile-jdyct9/test_mpi.cpp
+        [2/2] C:\\WINDOWS\\system32\\cmd.exe /C "cd . && C:\\msys64\\ucrt64\\bin\\c++.exe -O3  CMakeFiles/cmTC_e3a3a.dir/test_mpi.cpp.obj -o cmTC_e3a3a.exe -Wl,--out-implib,libcmTC_e3a3a.dll.a -Wl,--major-image-version,0,--minor-image-version,0  C:/msys64/ucrt64/lib/libmsmpi.dll.a  -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32 && cd ."
+        
+      exitCode: 0
+...
+
+---
+events:
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/msys64/ucrt64/share/cmake/Modules/FindMPI.cmake:1447 (try_compile)"
+      - "C:/msys64/ucrt64/share/cmake/Modules/FindMPI.cmake:1491 (_MPI_try_staged_settings)"
+      - "C:/msys64/ucrt64/share/cmake/Modules/FindMPI.cmake:1814 (_MPI_check_lang_works)"
+      - "CMakeLists.txt:8 (find_package)"
+    description: "The MPI test test_mpi for C in mode normal"
+    directories:
+      source: "C:/Projects/THI_lab3/build/CMakeFiles/CMakeScratch/TryCompile-t5dv76"
+      binary: "C:/Projects/THI_lab3/build/CMakeFiles/CMakeScratch/TryCompile-t5dv76"
+    cmakeVariables:
+      CMAKE_CXX_STDLIB_MODULES_JSON: ""
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+    buildResult:
+      variable: "MPI_RESULT_C_test_mpi_normal"
+      cached: true
+      stdout: |
+        Change Dir: 'C:/Projects/THI_lab3/build/CMakeFiles/CMakeScratch/TryCompile-t5dv76'
+        
+        Run Build Command(s): C:/msys64/ucrt64/bin/ninja.exe -v cmTC_34eb0
+        [1/2] C:\\msys64\\ucrt64\\bin\\cc.exe    -o CMakeFiles/cmTC_34eb0.dir/test_mpi.c.obj -c C:/Projects/THI_lab3/build/CMakeFiles/CMakeScratch/TryCompile-t5dv76/test_mpi.c
+        [2/2] C:\\WINDOWS\\system32\\cmd.exe /C "cd . && C:\\msys64\\ucrt64\\bin\\cc.exe   CMakeFiles/cmTC_34eb0.dir/test_mpi.c.obj -o cmTC_34eb0.exe -Wl,--out-implib,libcmTC_34eb0.dll.a -Wl,--major-image-version,0,--minor-image-version,0  C:/msys64/ucrt64/lib/libmsmpi.dll.a  -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32 && cd ."
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/msys64/ucrt64/share/cmake/Modules/FindMPI.cmake:1447 (try_compile)"
+      - "C:/msys64/ucrt64/share/cmake/Modules/FindMPI.cmake:1491 (_MPI_try_staged_settings)"
+      - "C:/msys64/ucrt64/share/cmake/Modules/FindMPI.cmake:1814 (_MPI_check_lang_works)"
+      - "CMakeLists.txt:8 (find_package)"
+    description: "The MPI test test_mpi for CXX in mode normal"
+    directories:
+      source: "C:/Projects/THI_lab3/build/CMakeFiles/CMakeScratch/TryCompile-028ltb"
+      binary: "C:/Projects/THI_lab3/build/CMakeFiles/CMakeScratch/TryCompile-028ltb"
+    cmakeVariables:
+      CMAKE_CXX_FLAGS: "-O3"
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_CXX_STDLIB_MODULES_JSON: ""
+      CMAKE_EXE_LINKER_FLAGS: ""
+    buildResult:
+      variable: "MPI_RESULT_CXX_test_mpi_normal"
+      cached: true
+      stdout: |
+        Change Dir: 'C:/Projects/THI_lab3/build/CMakeFiles/CMakeScratch/TryCompile-028ltb'
+        
+        Run Build Command(s): C:/msys64/ucrt64/bin/ninja.exe -v cmTC_0aacc
+        [1/2] C:\\msys64\\ucrt64\\bin\\c++.exe   -O3  -std=gnu++17 -o CMakeFiles/cmTC_0aacc.dir/test_mpi.cpp.obj -c C:/Projects/THI_lab3/build/CMakeFiles/CMakeScratch/TryCompile-028ltb/test_mpi.cpp
+        [2/2] C:\\WINDOWS\\system32\\cmd.exe /C "cd . && C:\\msys64\\ucrt64\\bin\\c++.exe -O3  CMakeFiles/cmTC_0aacc.dir/test_mpi.cpp.obj -o cmTC_0aacc.exe -Wl,--out-implib,libcmTC_0aacc.dll.a -Wl,--major-image-version,0,--minor-image-version,0  C:/msys64/ucrt64/lib/libmsmpi.dll.a  -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32 && cd ."
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/msys64/ucrt64/share/cmake/Modules/FindMPI.cmake:1447 (try_compile)"
+      - "C:/msys64/ucrt64/share/cmake/Modules/FindMPI.cmake:1841 (_MPI_try_staged_settings)"
+      - "CMakeLists.txt:8 (find_package)"
+    description: "The MPI test test_mpi for CXX in mode MPICXX"
+    directories:
+      source: "C:/Projects/THI_lab3/build/CMakeFiles/CMakeScratch/TryCompile-qvz4i2"
+      binary: "C:/Projects/THI_lab3/build/CMakeFiles/CMakeScratch/TryCompile-qvz4i2"
+    cmakeVariables:
+      CMAKE_CXX_FLAGS: "-O3"
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_CXX_STDLIB_MODULES_JSON: ""
+      CMAKE_EXE_LINKER_FLAGS: ""
+    buildResult:
+      variable: "MPI_RESULT_CXX_test_mpi_MPICXX"
+      cached: true
+      stdout: |
+        Change Dir: 'C:/Projects/THI_lab3/build/CMakeFiles/CMakeScratch/TryCompile-qvz4i2'
+        
+        Run Build Command(s): C:/msys64/ucrt64/bin/ninja.exe -v cmTC_5cbde
+        [1/2] C:\\msys64\\ucrt64\\bin\\c++.exe   -O3  -std=gnu++17 -o CMakeFiles/cmTC_5cbde.dir/test_mpi.cpp.obj -c C:/Projects/THI_lab3/build/CMakeFiles/CMakeScratch/TryCompile-qvz4i2/test_mpi.cpp
+        [2/2] C:\\WINDOWS\\system32\\cmd.exe /C "cd . && C:\\msys64\\ucrt64\\bin\\c++.exe -O3  CMakeFiles/cmTC_5cbde.dir/test_mpi.cpp.obj -o cmTC_5cbde.exe -Wl,--out-implib,libcmTC_5cbde.dll.a -Wl,--major-image-version,0,--minor-image-version,0  C:/msys64/ucrt64/lib/libmsmpi.dll.a  -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32 && cd ."
+        
+      exitCode: 0
+...
+
+---
+events:
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/msys64/ucrt64/share/cmake/Modules/FindMPI.cmake:1447 (try_compile)"
+      - "C:/msys64/ucrt64/share/cmake/Modules/FindMPI.cmake:1491 (_MPI_try_staged_settings)"
+      - "C:/msys64/ucrt64/share/cmake/Modules/FindMPI.cmake:1814 (_MPI_check_lang_works)"
+      - "CMakeLists.txt:8 (find_package)"
+    description: "The MPI test test_mpi for C in mode normal"
+    directories:
+      source: "C:/Projects/THI_lab3/build/CMakeFiles/CMakeScratch/TryCompile-yp6z4b"
+      binary: "C:/Projects/THI_lab3/build/CMakeFiles/CMakeScratch/TryCompile-yp6z4b"
+    cmakeVariables:
+      CMAKE_CXX_STDLIB_MODULES_JSON: ""
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+    buildResult:
+      variable: "MPI_RESULT_C_test_mpi_normal"
+      cached: true
+      stdout: |
+        Change Dir: 'C:/Projects/THI_lab3/build/CMakeFiles/CMakeScratch/TryCompile-yp6z4b'
+        
+        Run Build Command(s): C:/msys64/ucrt64/bin/ninja.exe -v cmTC_7a863
+        [1/2] C:\\msys64\\ucrt64\\bin\\cc.exe    -o CMakeFiles/cmTC_7a863.dir/test_mpi.c.obj -c C:/Projects/THI_lab3/build/CMakeFiles/CMakeScratch/TryCompile-yp6z4b/test_mpi.c
+        [2/2] C:\\WINDOWS\\system32\\cmd.exe /C "cd . && C:\\msys64\\ucrt64\\bin\\cc.exe   CMakeFiles/cmTC_7a863.dir/test_mpi.c.obj -o cmTC_7a863.exe -Wl,--out-implib,libcmTC_7a863.dll.a -Wl,--major-image-version,0,--minor-image-version,0  C:/msys64/ucrt64/lib/libmsmpi.dll.a  -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32 && cd ."
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/msys64/ucrt64/share/cmake/Modules/FindMPI.cmake:1447 (try_compile)"
+      - "C:/msys64/ucrt64/share/cmake/Modules/FindMPI.cmake:1491 (_MPI_try_staged_settings)"
+      - "C:/msys64/ucrt64/share/cmake/Modules/FindMPI.cmake:1814 (_MPI_check_lang_works)"
+      - "CMakeLists.txt:8 (find_package)"
+    description: "The MPI test test_mpi for CXX in mode normal"
+    directories:
+      source: "C:/Projects/THI_lab3/build/CMakeFiles/CMakeScratch/TryCompile-jbz626"
+      binary: "C:/Projects/THI_lab3/build/CMakeFiles/CMakeScratch/TryCompile-jbz626"
+    cmakeVariables:
+      CMAKE_CXX_FLAGS: "-O3"
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_CXX_STDLIB_MODULES_JSON: ""
+      CMAKE_EXE_LINKER_FLAGS: ""
+    buildResult:
+      variable: "MPI_RESULT_CXX_test_mpi_normal"
+      cached: true
+      stdout: |
+        Change Dir: 'C:/Projects/THI_lab3/build/CMakeFiles/CMakeScratch/TryCompile-jbz626'
+        
+        Run Build Command(s): C:/msys64/ucrt64/bin/ninja.exe -v cmTC_1ff40
+        [1/2] C:\\msys64\\ucrt64\\bin\\c++.exe   -O3  -std=gnu++17 -o CMakeFiles/cmTC_1ff40.dir/test_mpi.cpp.obj -c C:/Projects/THI_lab3/build/CMakeFiles/CMakeScratch/TryCompile-jbz626/test_mpi.cpp
+        [2/2] C:\\WINDOWS\\system32\\cmd.exe /C "cd . && C:\\msys64\\ucrt64\\bin\\c++.exe -O3  CMakeFiles/cmTC_1ff40.dir/test_mpi.cpp.obj -o cmTC_1ff40.exe -Wl,--out-implib,libcmTC_1ff40.dll.a -Wl,--major-image-version,0,--minor-image-version,0  C:/msys64/ucrt64/lib/libmsmpi.dll.a  -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32 && cd ."
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/msys64/ucrt64/share/cmake/Modules/FindMPI.cmake:1447 (try_compile)"
+      - "C:/msys64/ucrt64/share/cmake/Modules/FindMPI.cmake:1841 (_MPI_try_staged_settings)"
+      - "CMakeLists.txt:8 (find_package)"
+    description: "The MPI test test_mpi for CXX in mode MPICXX"
+    directories:
+      source: "C:/Projects/THI_lab3/build/CMakeFiles/CMakeScratch/TryCompile-yzfn9u"
+      binary: "C:/Projects/THI_lab3/build/CMakeFiles/CMakeScratch/TryCompile-yzfn9u"
+    cmakeVariables:
+      CMAKE_CXX_FLAGS: "-O3"
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_CXX_STDLIB_MODULES_JSON: ""
+      CMAKE_EXE_LINKER_FLAGS: ""
+    buildResult:
+      variable: "MPI_RESULT_CXX_test_mpi_MPICXX"
+      cached: true
+      stdout: |
+        Change Dir: 'C:/Projects/THI_lab3/build/CMakeFiles/CMakeScratch/TryCompile-yzfn9u'
+        
+        Run Build Command(s): C:/msys64/ucrt64/bin/ninja.exe -v cmTC_7d564
+        [1/2] C:\\msys64\\ucrt64\\bin\\c++.exe   -O3  -std=gnu++17 -o CMakeFiles/cmTC_7d564.dir/test_mpi.cpp.obj -c C:/Projects/THI_lab3/build/CMakeFiles/CMakeScratch/TryCompile-yzfn9u/test_mpi.cpp
+        [2/2] C:\\WINDOWS\\system32\\cmd.exe /C "cd . && C:\\msys64\\ucrt64\\bin\\c++.exe -O3  CMakeFiles/cmTC_7d564.dir/test_mpi.cpp.obj -o cmTC_7d564.exe -Wl,--out-implib,libcmTC_7d564.dll.a -Wl,--major-image-version,0,--minor-image-version,0  C:/msys64/ucrt64/lib/libmsmpi.dll.a  -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32 && cd ."
+        
+      exitCode: 0
+...
