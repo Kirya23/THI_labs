@@ -42,6 +42,9 @@ void test_image(const std::string& filename, const std::string& out_filename) {
 
 int main() {
     setlocale(LC_ALL, ".UTF8");
+    
+    // omp_set_dynamic(0); //тест
+    // omp_set_max_active_levels(2); //тест
 
     std::cout << "Потоков процессора: " << omp_get_max_threads() << std::endl;
 

@@ -142,15 +142,34 @@ Image scale_up_grayscale_omp(const Image& src) {
 
     size_t dst_row_bytes = dst.width * 3;
 
-    #pragma omp parallel for schedule(static)
+    #pragma omp parallel for collapse(2) schedule(static)
+    // collapse
+    //#pragma omp parallel for num_threads(4) schedule(static)
     for (int y = 0; y < src.height; ++y) {
+        // int dst_y1 = y * 2;
+        // int dst_y2 = dst_y1 + 1;
+
+        // uint8_t* row1 = &dst.data[dst_y1 * dst_row_bytes];
+        // uint8_t* row2 = &dst.data[dst_y2 * dst_row_bytes];
+
+        // #pragma omp parallel for num_threads(4) schedule(static) //тест
+        //#pragma omp parallel for schedule(static) //тест
+        for (int x = 0; x < src.width; ++x) {
         int dst_y1 = y * 2;
         int dst_y2 = dst_y1 + 1;
 
         uint8_t* row1 = &dst.data[dst_y1 * dst_row_bytes];
         uint8_t* row2 = &dst.data[dst_y2 * dst_row_bytes];
 
-        for (int x = 0; x < src.width; ++x) {
+            // if (y == 0 && x == 0) {
+            //     std::cout
+            //     << "Размер внутренней команды: "
+            //     << omp_get_num_threads()
+            //     << ", активных уровней: "
+            //     << omp_get_active_level()
+            //     << '\n';
+            // }    // тест
+
             size_t src_idx = (static_cast<size_t>(y) * src.width + x) * 3;
             uint8_t b = src.data[src_idx];
             uint8_t g = src.data[src_idx + 1];
