@@ -8,4 +8,4 @@
 #include <chrono>
 #include <emmintrin.h> 
 
-void Matrix_mult();
+void Matrix_mult(int rank, int num_procs);

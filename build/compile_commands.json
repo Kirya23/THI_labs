@@ -1,13 +1,13 @@
 [
 {
   "directory": "C:/Projects/THI_lab1/build",
-  "command": "C:\\msys64\\ucrt64\\bin\\c++.exe -g -std=gnu++17 -fopenmp -o CMakeFiles\\THI_lab1.dir\\main.cpp.obj -c C:\\Projects\\THI_lab1\\main.cpp",
+  "command": "C:\\msys64\\ucrt64\\bin\\c++.exe -O3 -g -std=gnu++17 -fopenmp -o CMakeFiles\\THI_lab1.dir\\main.cpp.obj -c C:\\Projects\\THI_lab1\\main.cpp",
   "file": "C:/Projects/THI_lab1/main.cpp",
   "output": "C:/Projects/THI_lab1/build/CMakeFiles/THI_lab1.dir/main.cpp.obj"
 },
 {
   "directory": "C:/Projects/THI_lab1/build",
-  "command": "C:\\msys64\\ucrt64\\bin\\c++.exe -g -std=gnu++17 -fopenmp -o CMakeFiles\\THI_lab1.dir\\matrix.cpp.obj -c C:\\Projects\\THI_lab1\\matrix.cpp",
+  "command": "C:\\msys64\\ucrt64\\bin\\c++.exe -O3 -g -std=gnu++17 -fopenmp -o CMakeFiles\\THI_lab1.dir\\matrix.cpp.obj -c C:\\Projects\\THI_lab1\\matrix.cpp",
   "file": "C:/Projects/THI_lab1/matrix.cpp",
   "output": "C:/Projects/THI_lab1/build/CMakeFiles/THI_lab1.dir/matrix.cpp.obj"
 }

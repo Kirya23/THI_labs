@@ -16,12 +16,14 @@
 			"add_executable",
 			"set_property",
 			"find_package",
+			"_MPI_create_imported_target",
 			"target_link_libraries"
 		],
 		"files" : 
 		[
 			"CMakeLists.txt",
-			"C:/msys64/ucrt64/share/cmake/Modules/FindOpenMP.cmake"
+			"C:/msys64/ucrt64/share/cmake/Modules/FindOpenMP.cmake",
+			"C:/msys64/ucrt64/share/cmake/Modules/FindMPI.cmake"
 		],
 		"nodes" : 
 		[
@@ -31,13 +33,13 @@
 			{
 				"command" : 0,
 				"file" : 0,
-				"line" : 9,
+				"line" : 12,
 				"parent" : 0
 			},
 			{
 				"command" : 2,
 				"file" : 0,
-				"line" : 7,
+				"line" : 9,
 				"parent" : 0
 			},
 			{
@@ -51,9 +53,31 @@
 				"parent" : 3
 			},
 			{
-				"command" : 3,
+				"command" : 2,
 				"file" : 0,
 				"line" : 10,
+				"parent" : 0
+			},
+			{
+				"file" : 2,
+				"parent" : 5
+			},
+			{
+				"command" : 3,
+				"file" : 2,
+				"line" : 1811,
+				"parent" : 6
+			},
+			{
+				"command" : 1,
+				"file" : 2,
+				"line" : 1399,
+				"parent" : 7
+			},
+			{
+				"command" : 4,
+				"file" : 0,
+				"line" : 13,
 				"parent" : 0
 			}
 		]
@@ -66,8 +90,12 @@
 	"compileDependencies" : 
 	[
 		{
-			"backtrace" : 5,
+			"backtrace" : 9,
 			"id" : "OpenMP::OpenMP_CXX::@6890427a1f51a3e7e1df"
+		},
+		{
+			"backtrace" : 9,
+			"id" : "MPI::MPI_CXX::@6890427a1f51a3e7e1df"
 		}
 	],
 	"compileGroups" : 
@@ -76,10 +104,10 @@
 			"compileCommandFragments" : 
 			[
 				{
-					"fragment" : "-g -std=gnu++17"
+					"fragment" : "-O3 -g -std=gnu++17"
 				},
 				{
-					"backtrace" : 5,
+					"backtrace" : 9,
 					"fragment" : "-fopenmp"
 				}
 			],
@@ -105,7 +133,7 @@
 		"commandFragments" : 
 		[
 			{
-				"fragment" : "-g",
+				"fragment" : "-O3 -g",
 				"role" : "flags"
 			},
 			{
@@ -119,6 +147,11 @@
 				"role" : "libraries"
 			},
 			{
+				"backtrace" : 8,
+				"fragment" : "C:\\msys64\\ucrt64\\lib\\libmsmpi.dll.a",
+				"role" : "libraries"
+			},
+			{
 				"fragment" : "-lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32",
 				"role" : "libraries"
 			}
@@ -128,8 +161,12 @@
 	"linkLibraries" : 
 	[
 		{
-			"backtrace" : 5,
+			"backtrace" : 9,
 			"id" : "OpenMP::OpenMP_CXX::@6890427a1f51a3e7e1df"
+		},
+		{
+			"backtrace" : 9,
+			"id" : "MPI::MPI_CXX::@6890427a1f51a3e7e1df"
 		}
 	],
 	"name" : "THI_lab1",

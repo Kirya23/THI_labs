@@ -1,11 +1,13 @@
 #include "matrix.h"
 #include <omp.h>
+#include <mpi.h>
 
 int rows= 2048; //4096
 int cols= 2048;
 std::vector<double> matrix_1(rows*cols);
 std::vector<double> matrix_2(rows*cols);
 std::vector<double> matrix_res(rows*cols);
+std::vector<double> matrix_mpi_res(rows*cols);
 
 std::mt19937 gen(12345); 
 
@@ -165,7 +167,7 @@ double Omp_mul()
 
     double t1 = omp_get_wtime();
 
-    #pragma omp parallel for schedule(static)
+    #pragma omp parallel for num_threads(16) schedule(static)
     for (int i = 0; i < rows; ++i) {
         for (int k = 0; k < cols; ++k) {
             double a = matrix_1[i * cols + k];
@@ -182,31 +184,108 @@ double Omp_mul()
     return (t2 - t1) * 1000.0;
 }
 
-void Matrix_mult()
+double Mpi_mul(int rank, int num_procs)
 {
-    Fillmatrix(matrix_1);
-    Fillmatrix(matrix_2);
+    int rows_per_proc = rows / num_procs;
+    int elements_per_proc = rows_per_proc * cols;
 
-    std::cout << "\n=== Умножение матриц (" << rows << "x" << cols << ") ===" << std::endl;
+    std::vector<double> local_A(elements_per_proc);
+    std::vector<double> local_C(elements_per_proc, 0.0);
 
-    std::vector<double> ref_res;
+    // Синхронизируем все процессы перед стартом замера
+    MPI_Barrier(MPI_COMM_WORLD);
+    double t1 = MPI_Wtime();
 
-    for (int i = 0; i < 10; ++i) {
-        double seq_time = Usual_mul();
-        if (i == 0) ref_res = matrix_res;
+    // Раздаем каждому процессу его горизонтальную полосу матрицы A
+    MPI_Scatter(matrix_1.data(), elements_per_proc, MPI_DOUBLE,
+                local_A.data(), elements_per_proc, MPI_DOUBLE,
+                0, MPI_COMM_WORLD);
 
-        double omp_time = Omp_mul();
+    // Рассылаем всю матрицу B (matrix_2) всем процессам
+    MPI_Bcast(matrix_2.data(), rows * cols, MPI_DOUBLE, 0, MPI_COMM_WORLD);
 
-        std::cout << "Запуск " << (i + 1)
-                  << ": Последовательно = " << seq_time << " мс"
-                  << ", OpenMP = " << omp_time << " мс"
-                  << ", Ускорение = " << (seq_time / omp_time) << "x" << std::endl;
+    for (int i = 0; i < rows_per_proc; ++i) {
+        int i_base = i * cols;
+        for (int k = 0; k < cols; ++k) {
+            double a = local_A[i_base + k];
+            int k_base = k * cols;
+            for (int j = 0; j < cols; ++j) {
+                local_C[i_base + j] += a * matrix_2[k_base + j];
+            }
+        }
     }
 
-    if (ref_res == matrix_res) {
-        std::cout << "Результаты совпадают: ДА" << std::endl;
-    } else {
-        std::cout << "Результаты совпадают: НЕТ" << std::endl;
+    MPI_Gather(local_C.data(), elements_per_proc, MPI_DOUBLE,
+               matrix_mpi_res.data(), elements_per_proc, MPI_DOUBLE,
+               0, MPI_COMM_WORLD);
+
+    MPI_Barrier(MPI_COMM_WORLD);
+    double t2 = MPI_Wtime();
+
+    return (t2 - t1) * 1000.0; // в миллисекундах
+}
+
+void Matrix_mult(int rank, int num_procs)
+{
+    std::vector<double> ref_res;
+    bool thread_results_match = true;
+    bool omp_results_match = true;
+    bool mpi_results_match = true;
+
+    if (rank == 0) {
+        Fillmatrix(matrix_1);
+        Fillmatrix(matrix_2);
+
+        for (int i = 0; i < 10; ++i) {
+            double time = Usual_mul();
+            if (i == 0) {
+                ref_res = matrix_res;
+            }
+            std::cout << "Sequential, run " << (i + 1)
+                      << ": " << time << " ms / " << time / 1000.0
+                      << " s" << std::endl;
+        }
+
+        for (int i = 0; i < 10; ++i) {
+            double time = Thread_mul();
+            if (ref_res != matrix_res) {
+                thread_results_match = false;
+            }
+            std::cout << "Multithreaded, run " << (i + 1)
+                      << ": " << time << " ms / " << time / 1000.0
+                      << " s" << std::endl;
+        }
+
+        for (int i = 0; i < 10; ++i) {
+            double time = Omp_mul();
+            if (ref_res != matrix_res) {
+                omp_results_match = false;
+            }
+            std::cout << "OpenMP, run " << (i + 1)
+                      << ": " << time << " ms / " << time / 1000.0
+                      << " s" << std::endl;
+        }
+    }
+
+    for (int i = 0; i < 10; ++i) {
+        double mpi_time = Mpi_mul(rank, num_procs);
+        if (rank == 0) {
+            if (ref_res != matrix_mpi_res) {
+                mpi_results_match = false;
+            }
+            std::cout << "MPI, run " << (i + 1)
+                      << ": " << mpi_time << " ms / " << mpi_time / 1000.0
+                      << " s" << std::endl;
+        }
+    }
+
+    if (rank == 0) {
+        std::cout << "Thread results match sequential: "
+                  << (thread_results_match ? "YES" : "NO") << std::endl;
+        std::cout << "OpenMP results match sequential: "
+                  << (omp_results_match ? "YES" : "NO") << std::endl;
+        std::cout << "MPI results match sequential: "
+                  << (mpi_results_match ? "YES" : "NO") << std::endl;
     }
 }
   

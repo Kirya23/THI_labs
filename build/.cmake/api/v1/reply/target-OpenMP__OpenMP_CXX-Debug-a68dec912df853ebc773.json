@@ -22,7 +22,7 @@
 			{
 				"command" : 1,
 				"file" : 1,
-				"line" : 7,
+				"line" : 9,
 				"parent" : 0
 			},
 			{
@@ -48,7 +48,7 @@
 		"major" : 2,
 		"minor" : 10
 	},
-	"id" : "OpenMP::OpenMP_C::@6890427a1f51a3e7e1df",
+	"id" : "OpenMP::OpenMP_CXX::@6890427a1f51a3e7e1df",
 	"imported" : true,
 	"interfaceLinkLibraries" : 
 	[
@@ -62,7 +62,7 @@
 		}
 	],
 	"local" : true,
-	"name" : "OpenMP::OpenMP_C",
+	"name" : "OpenMP::OpenMP_CXX",
 	"paths" : 
 	{
 		"build" : ".",
